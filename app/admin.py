@@ -1,5 +1,5 @@
 from django.contrib import admin
-from .models import Archivo, ModeloML
+from .models import Archivo, ModeloML, HistorialEjecucion
 
 class ArchivoAdmin(admin.ModelAdmin):
     list_display = ('nombre', 'usuario', 'descripcion_corta', 'fecha_subida')
@@ -22,3 +22,12 @@ class ModeloMLAdmin(admin.ModelAdmin):
     readonly_fields = ('fecha_creacion', 'fecha_actualizacion')
 
 admin.site.register(ModeloML, ModeloMLAdmin)
+
+class HistorialEjecucionAdmin(admin.ModelAdmin):
+    list_display = ('usuario', 'modelo', 'resultado', 'fecha_ejecucion')
+    list_filter = ('modelo', 'usuario', 'fecha_ejecucion')
+    search_fields = ('usuario__username', 'modelo__nombre', 'resultado', 'ubicacion')
+    ordering = ('-fecha_ejecucion',)
+    readonly_fields = ('fecha_ejecucion',)
+
+admin.site.register(HistorialEjecucion, HistorialEjecucionAdmin)

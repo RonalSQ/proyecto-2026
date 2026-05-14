@@ -49,6 +49,8 @@ urlpatterns = [
     path('dashboard/', views.dashboard, name='dashboard'),
     # Página "Nosotros" / información del semillero (requiere login)
     path('nosotros/', views.nosotros, name='nosotros'),
+    # Página de estadísticas
+    path('estadisticas/', views.estadisticas, name='estadisticas'),
     # Cierra la sesión activa y redirige al login
     path('logout/', views.logout_view, name='logout'),
 

@@ -419,6 +419,8 @@ Características:
                     class="nav-link {% if 'modelos' in request.resolver_match.url_name %}active{% endif %}">Modelos ML</a>
                 <a href="{% url 'historial_lista' %}"
                     class="nav-link {% if 'historial' in request.resolver_match.url_name %}active{% endif %}">Historial</a>
+                <a href="{% url 'estadisticas' %}"
+                    class="nav-link {% if request.resolver_match.url_name == 'estadisticas' %}active{% endif %}">Estadísticas</a>
                 <a href="{% url 'nosotros' %}"
                     class="nav-link {% if request.resolver_match.url_name == 'nosotros' %}active{% endif %}">Nosotros</a>
             </div>
@@ -500,6 +502,9 @@ Características:
             <a href="{% url 'historial_lista' %}"
                 class="nav-link {% if 'historial' in request.resolver_match.url_name %}active{% endif %}"
                 @click="mobileMenuOpen = false">Historial</a>
+            <a href="{% url 'estadisticas' %}"
+                class="nav-link {% if request.resolver_match.url_name == 'estadisticas' %}active{% endif %}"
+                @click="mobileMenuOpen = false">Estadísticas</a>
             <a href="{% url 'nosotros' %}"
                 class="nav-link {% if request.resolver_match.url_name == 'nosotros' %}active{% endif %}"
                 @click="mobileMenuOpen = false">Nosotros</a>

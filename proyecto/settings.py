@@ -103,28 +103,14 @@ DATABASES = {
 #     }
 # }
 
-# # # Integrando Azure Blob Storage
+# # # Almacenamiento Local (eliminado Azure)
 
-# Configuración para integrar Azure Blob Storage en un proyecto de Django.
 STORAGES = {
-    # Configuración para el almacenamiento predeterminado.
     "default": {
-        # Especifica el backend utilizado para manejar el almacenamiento predeterminado.
-        # En este caso, se utiliza el backend de Azure Storage.
-        "BACKEND": "storages.backends.azure_storage.AzureStorage",
-        # Opciones adicionales para personalizar el comportamiento del almacenamiento.
-        "OPTIONS": {
-            # Tiempo de espera (en segundos) para las conexiones al almacenamiento de Azure.
-            'timeout': 20,
-            # Tiempo (en segundos) durante el cual una URL firmada será válida.
-            'expiration_secs': 500,
-        },
+        "BACKEND": "django.core.files.storage.FileSystemStorage",
     },
-    # Configuración para el almacenamiento de archivos estáticos.
     "staticfiles": {
-        # Especifica el backend utilizado para manejar los archivos estáticos.
-        # En este caso, se utiliza el almacenamiento predeterminado para archivos estáticos de Django.
-        "BACKEND": "django.contrib.staticfiles.storage.StaticFilesStorage",
+        "BACKEND": "whitenoise.storage.CompressedManifestStaticFilesStorage",
     },
 }
 
@@ -181,13 +167,10 @@ STATICFILES_DIRS = [
 
 
 
-# Media files and storage block (Azure Blob Storage placeholder)
+# Media files and storage block
 MEDIA_URL = '/media/'
 MEDIA_ROOT = os.path.join(BASE_DIR, 'media')
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
-AZURE_CONTAINER = os.getenv("AZURE_CONTAINER")
-AZURE_ACCOUNT_NAME = os.getenv("AZURE_ACCOUNT_NAME")
-AZURE_ACCOUNT_KEY =os.getenv("AZURE_ACCOUNT_KEY")
 
 # ----------------------------------------------------
 # CONFIGURACIÓN DE CORREOS PARA 2FA (OTP)

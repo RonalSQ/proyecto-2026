@@ -238,6 +238,55 @@ def nosotros(request):
     return render(request, 'nosotros.html')
 
 
+@login_required(login_url='index')
+def estadisticas(request):
+    """
+    Página de estadísticas de la plataforma.
+    Calcula y prepara los datos para los gráficos y contadores.
+    """
+    from app.models import ModeloML, HistorialEjecucion
+    from django.db.models import Count
+    import json
+
+    total_ejecuciones = HistorialEjecucion.objects.count()
+    total_modelos = ModeloML.objects.count()
+
+    # Agrupar modelos por categoría para el gráfico de dona
+    modelos_por_categoria = ModeloML.objects.values('categoria').annotate(total=Count('id')).order_by('-total')
+    categorias_nombres = [item['categoria'] for item in modelos_por_categoria]
+    categorias_datos = [item['total'] for item in modelos_por_categoria]
+
+    # Agrupar ejecuciones por categoría del modelo (usando la relación)
+    ejecuciones_por_categoria = HistorialEjecucion.objects.values('modelo__categoria').annotate(total=Count('id')).order_by('-total')
+    
+    ejec_nombres = []
+    ejec_datos = []
+    ejecuciones_porcentajes = []
+    
+    for item in ejecuciones_por_categoria:
+        nombre_cat = item['modelo__categoria'] if item['modelo__categoria'] else 'Desconocida'
+        total_ejec = item['total']
+        ejec_nombres.append(nombre_cat)
+        ejec_datos.append(total_ejec)
+        
+        porcentaje = (total_ejec / total_ejecuciones * 100) if total_ejecuciones > 0 else 0
+        ejecuciones_porcentajes.append({
+            'nombre': nombre_cat,
+            'porcentaje': porcentaje
+        })
+
+    context = {
+        'total_ejecuciones': total_ejecuciones,
+        'total_modelos': total_modelos,
+        'ejecuciones_porcentajes': ejecuciones_porcentajes,
+        'categorias_nombres_json': json.dumps(categorias_nombres),
+        'categorias_datos_json': json.dumps(categorias_datos),
+        'ejec_nombres_json': json.dumps(ejec_nombres),
+        'ejec_datos_json': json.dumps(ejec_datos),
+    }
+    return render(request, 'estadisticas.html', context)
+
+
 def verify_2fa(request):
     """
     Verificación del segundo factor de autenticación (OTP por correo).
