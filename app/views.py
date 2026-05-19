@@ -232,7 +232,7 @@ def logout_view(request):
 @login_required(login_url='index')
 def nosotros(request):
     """
-    Página de información del semillero AgroVision.
+    Página de información de la plataforma AgroVision.
     Solo renderiza el template estático nosotros.html.
     """
     return render(request, 'nosotros.html')

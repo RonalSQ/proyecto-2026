@@ -47,7 +47,7 @@ urlpatterns = [
     # ── Secciones principales ────────────────────────────────────────────────
     # Panel principal del usuario (requiere login)
     path('dashboard/', views.dashboard, name='dashboard'),
-    # Página "Nosotros" / información del semillero (requiere login)
+    # Página "Nosotros" / información institucional y del proyecto (requiere login)
     path('nosotros/', views.nosotros, name='nosotros'),
     # Página de estadísticas
     path('estadisticas/', views.estadisticas, name='estadisticas'),

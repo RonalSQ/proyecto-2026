@@ -325,8 +325,7 @@ Secciones:
 <div class="hero-container">
     <div class="hero-content">
         <h1>Plataforma web para <br><span>Modelos Machine Learning</span></h1>
-        <p>Una herramienta centralizada para gestionar, documentar y ejecutar los modelos de IA desarrollados por el
-            Semillero de Datos y Decisiones – AgroVision.</p>
+        <p>Una herramienta centralizada para gestionar, documentar y ejecutar los modelos de IA de la plataforma AgroVision.</p>
         <a href="{% url 'modelos_lista' %}" class="btn-hero">Ver Modelos →</a>
     </div>
 
@@ -420,7 +419,7 @@ FOOTER DE DASHBOARD (EXCLUSIVO)
 ============================================================
 Footer renderizado únicamente en el dashboard que mantiene la estética verde ("Institucional") y 
 disposición en 4 columnas separadas por líneas según el boceto solicitado,
-incorporando información base para la Universidad de Pamplona.
+incorporando información base para la Universidad.
 ============================================================
 {% endcomment %}
 <style>
@@ -585,9 +584,9 @@ incorporando información base para la Universidad de Pamplona.
                 <span class="footer-col-title">Contacto</span>
             </div>
             <div class="footer-col-text">
-                <strong>Semillero de Investigación</strong><br>
-                ISER<br>
-                Norte de Santander, Colombia. Impulsando la IA aplicada al sector agrícola.
+                <strong>Soporte Técnico</strong><br>
+                correo@ejemplo.com<br>
+                Universidad. Monitoreo y ejecución de modelos agrícolas.
             </div>
         </div>
         
@@ -610,7 +609,7 @@ incorporando información base para la Universidad de Pamplona.
             </div>
             <div class="subscribe-group">
                 <input type="email" x-model="email" placeholder="Tu correo aquí...">
-                <button type="button" @click="if(email){ alert('¡Gracias por unirte al Semillero!'); email=''; } else { alert('Por favor, ingresa un correo.'); }">Suscribirme</button>
+                <button type="button" @click="if(email){ alert('¡Gracias por suscribirte!'); email=''; } else { alert('Por favor, ingresa un correo.'); }">Suscribirme</button>
             </div>
         </div>
         
@@ -621,7 +620,7 @@ incorporando información base para la Universidad de Pamplona.
         <a href="#">Términos Institucionales</a> | 
         <a href="#">Privacidad Académica</a> | 
         <a href="{% url 'nosotros' %}">Acerca de AgroVision</a> | 
-        <a href="#">ISER</a>
+        <a href="#">Universidad</a>
     </div>
 </div>
 
