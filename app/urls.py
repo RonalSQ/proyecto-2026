@@ -73,6 +73,4 @@ urlpatterns = [
     path('historial/<int:pk>/', views.historial_detalle, name='historial_detalle'),
     path('historial/<int:pk>/eliminar/', views.historial_eliminar, name='historial_eliminar'),
 
-    # Catch-all route to protect against invalid URLs
-    re_path(r'^.*$', views.ruta_no_encontrada),
 ]
